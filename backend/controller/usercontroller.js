@@ -142,3 +142,74 @@ exports.dashboard = (req, res) => {
     });
 
 };
+
+
+
+// Get All Users
+exports.getUsers = (req, res) => {
+
+    const sql =
+        "SELECT * FROM users";
+
+    db.query(sql, (err, result) => {
+
+        if (err) {
+            return res.status(500).json(err);
+        }
+
+        res.status(200).json({
+            message: "Users Fetched Successfully",
+            users: result
+        });
+
+    });
+
+};
+
+// Get All Admins
+exports.getAdmins = (req, res) => {
+
+    const sql =
+        "SELECT * FROM users WHERE role='admin'";
+
+    db.query(sql, (err, result) => {
+
+        if (err) {
+            return res.status(500).json(err);
+        }
+
+        res.status(200).json({
+            message: "Admins Fetched Successfully",
+            admins: result
+        });
+
+    });
+
+};
+
+// Dashboard Counts
+exports.getDashboardCount = (req, res) => {
+
+    const sql = `
+        SELECT
+        COUNT(*) AS totalUsers,
+        SUM(CASE WHEN role='admin' THEN 1 ELSE 0 END) AS totalAdmins,
+        SUM(CASE WHEN status='active' THEN 1 ELSE 0 END) AS activeUsers,
+        SUM(CASE WHEN status='inactive' THEN 1 ELSE 0 END) AS inactiveUsers
+        FROM users
+    `;
+
+    db.query(sql, (err, result) => {
+
+        if (err) {
+            return res.status(500).json(err);
+        }
+
+        res.status(200).json({
+            message: "Dashboard Count Fetched",
+            data: result[0]
+        });
+
+    });
+
+};

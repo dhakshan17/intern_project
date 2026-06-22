@@ -2,9 +2,16 @@ const express = require("express");
 
 const router = express.Router();
 
-const { register, login, dashboard } = require("../controller/usercontroller");
+const {
+    register,
+    login,
+    dashboard,
+    getUsers,
+    getAdmins,
+    getDashboardCount
+} = require("../controller/userController");
 
-const authMiddleware =
+const authmiddleware =
 require("../middleware/authmiddleware");
 
 router.post("/register", register);
@@ -13,8 +20,23 @@ router.post("/login", login);
 
 router.get(
     "/dashboard",
-    authMiddleware,
+    authmiddleware,
     dashboard
 );
-// removed user list / admin / roles routes as requested
+
+router.get(
+    "/users",
+    getUsers
+);
+
+router.get(
+    "/admins",
+    getAdmins
+);
+
+router.get(
+    "/dashboard-count",
+    getDashboardCount
+);
+
 module.exports = router;

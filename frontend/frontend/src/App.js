@@ -6,6 +6,8 @@ import {
 
 import Login from "./pages/login/login";
 import Register from "./pages/register/register";
+import Dashboard from "./pages/dashboard/dashboard";
+import Users from "./pages/user/users";
 
 function App() {
 
@@ -28,8 +30,13 @@ function App() {
       path="/login"
       element={<Login />}
     />
-
-  
+    <Route
+      path="/dashboard"
+      element={<Dashboard />}
+    />
+    <Route path="/users"
+     element={<Users />} 
+     />
 
    </Routes>
 

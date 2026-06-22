@@ -53,7 +53,7 @@ function Register() {
 
  return(
 
-  <div class="register-container">
+  <div className="register-container">
 
    <h2>Register</h2>
 
@@ -85,7 +85,7 @@ function Register() {
      onChange={handleChange}
     />
 
-    <button>
+    <button type="submit">
       Register
     </button>
     <p>
